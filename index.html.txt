@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Velvet Bean Tavern – Muret</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+background:#2b1e14 url("https://www.transparenttextures.com/patterns/old-wall.png");
+color:#f2e6c9;
+font-family: Cinzel, serif;
+margin:0;
+}
+
+header{
+background:#3b2a1d;
+border-bottom:4px solid #7a5a3a;
+text-align:center;
+padding:20px;
+}
+
+header h1{
+font-family:'Uncial Antiqua';
+font-size:40px;
+margin:0;
+color:#e6d3a3;
+}
+
+header p{
+margin:5px;
+font-size:14px;
+color:#cbb78c;
+}
+
+.bean-bar{
+background:#1f140c;
+padding:10px;
+text-align:center;
+border-bottom:3px solid #7a5a3a;
+}
+
+.bean-count{
+font-size:22px;
+color:#ffd26b;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.section-title{
+font-family:'Uncial Antiqua';
+font-size:28px;
+margin-bottom:10px;
+border-bottom:2px solid #7a5a3a;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-top:20px;
+}
+
+.card{
+background:#3a2a1c;
+border:2px solid #7a5a3a;
+padding:20px;
+border-radius:6px;
+box-shadow:0 0 10px black;
+}
+
+.card h3{
+margin-top:0;
+color:#f5deb3;
+}
+
+.price{
+color:#ffd26b;
+font-size:18px;
+margin:10px 0;
+}
+
+button{
+background:#6b4c2b;
+border:none;
+color:#f5deb3;
+padding:10px;
+cursor:pointer;
+font-family:Cinzel;
+width:100%;
+}
+
+button:hover{
+background:#8c673f;
+}
+
+.tavern-lore{
+background:#2f2115;
+border:2px solid #7a5a3a;
+padding:20px;
+margin-top:40px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#1a120b;
+color:#a88e63;
+font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>The Velvet Bean Tavern</h1>
+<p>Bathhouse & Tavern of Muret – Duchy of Brionne</p>
+</header>
+
+<div class="bean-bar">
+Your Purse: <span class="bean-count" id="beans">50</span> Beans
+</div>
+
+<div class="container">
+
+<div class="section-title">Services of the House</div>
+
+<div class="services">
+
+<div class="card">
+<h3>Bath With Washing Girls</h3>
+<p>A warm stone bath attended by skilled washing girls of Muret.</p>
+<div class="price">15 Beans</div>
+<button onclick="buy(15)">Purchase</button>
+</div>
+
+<div class="card">
+<h3>Food & Bretonnian Ale</h3>
+<p>Roasted meat, bread, beans and ale from the tavern cellar.</p>
+<div class="price">10 Beans</div>
+<button onclick="buy(10)">Purchase</button>
+</div>
+
+<div class="card">
+<h3>Clothing Washing</h3>
+<p>Travel stains removed by the bathhouse laundresses.</p>
+<div class="price">8 Beans</div>
+<button onclick="buy(8)">Purchase</button>
+</div>
+
+<div class="card">
+<h3>Bed for the Night</h3>
+<p>A warm bed upstairs beneath the watch of the Lady.</p>
+<div class="price">12 Beans</div>
+<button onclick="buy(12)">Purchase</button>
+</div>
+
+</div>
+
+<div class="tavern-lore">
+<h2 class="section-title">Lore of the House</h2>
+
+<p>
+The Velvet Bean Tavern stands along the trade road of the lands of
+<strong>Muret</strong>, sworn to the noble banners of the
+<strong>Duchy of Brionne</strong>. Knights, mercenaries, peasants and pilgrims
+all pass through its oak doors.
+</p>
+
+<p>
+The tavern is famed for its bathhouse where travelers may wash away
+the dust of Bretonnia's roads, while enjoying strong ale,
+hearty meals, and the company of the tavern attendants.
+</p>
+
+<p>
+Payment within the establishment is traditionally made in
+<strong>Beans</strong> — a humorous custom started by the tavern keeper
+after a poor harvest year when coin was scarce.
+</p>
+
+</div>
+
+</div>
+
+<footer>
+Tavern of Muret • Duchy of Brionne • Bretonnia • Warhammer Old World Roleplay
+</footer>
+
+<script>
+
+let beans = 50;
+
+function buy(cost){
+if(beans >= cost){
+beans -= cost;
+document.getElementById("beans").innerText = beans;
+alert("Service purchased. Enjoy the hospitality of Muret.");
+}else{
+alert("You lack enough Beans.");
+}
+}
+
+</script>
+
+</body>
+</html>
